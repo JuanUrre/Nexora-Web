@@ -1,0 +1,57 @@
+
+# Dependencias
+node_modules/
+
+# Archivos de compilación
+.next/
+out/
+dist/
+build/
+.cache/
+next-env.d.ts
+*.tsbuildinfo
+
+# Variables de entorno y credenciales
+.env*
+!.env.example
+*.pem
+*.key
+
+# Registros y archivos temporales
+*-debug.log*
+logs/
+*.log
+.tmp-*
+
+# Configuración de Figma
+.claude-replay.*
+.figma/runtime/
+/.figma/design-context/
+
+# Herramientas de desarrollo
+/.plugins/
+/.opencode-skills/
+
+# Base de datos local
+/nexora.db*
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+
+# Archivos multimedia del administrador
+/media/
+
+# Plataformas de despliegue
+.vercel/
+.railway/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Copias de seguridad
+/backups/

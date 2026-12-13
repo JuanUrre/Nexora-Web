@@ -1,0 +1,10 @@
+{
+  "description": "Nexora ofrece una tienda premium de tecnología en Colombia con catálogo interactivo, compra de productos y servicios técnicos especializados para clientes y empresas.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
