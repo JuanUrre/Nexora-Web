@@ -33,6 +33,21 @@ Payload puede pedir confirmación si la base registra cambios de esquema previos
 
 Después de cambiar colecciones o globales, regenera los tipos con `npm run generate:types`.
 
+## Despliegue en Railway
+
+El proyecto usa npm y `package-lock.json`. Configura Railway para ejecutar `npm run build` y `npm run start`. El comando de inicio aplica primero las migraciones pendientes y solo arranca Next.js si todas terminan correctamente; escucha en `0.0.0.0` y usa el puerto `PORT` que Railway asigne.
+
+Añade un volumen persistente, por ejemplo montado en `/data`, y configura estas variables:
+
+| Variable | Valor recomendado |
+| --- | --- |
+| `DATABASE_URI` | `file:/data/nexora.db` |
+| `MEDIA_DIR` | `/data/media` |
+| `PAYLOAD_SECRET` | Secreto aleatorio largo y exclusivo para producción |
+| `NEXT_PUBLIC_SITE_URL` | URL pública HTTPS del servicio en Railway |
+
+El almacenamiento local de desarrollo sigue usando `nexora.db` y `media/` cuando no se especifican estas variables. Las migraciones crean el esquema en una base vacía y agregan el contenido inicial previsto por el proyecto. El contenido existente de `nexora.db` y `media/` permanece intacto en desarrollo; si también debe publicarse en Railway, copia esos datos al volumen persistente antes del primer inicio de producción. No uses una base SQLite ubicada fuera del volumen persistente.
+
 ## Administración
 
 - Categorías, subcategorías, marcas y productos: grupo **Catálogo**.

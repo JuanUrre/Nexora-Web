@@ -14,6 +14,8 @@ import {
 import './styles.css'
 import SiteChrome from '@/components/SiteChrome'
 
+export const dynamic = 'force-dynamic'
+
 const defaultTitle = 'Nexora — Tecnología sin límites'
 const title = makeSiteSettings.title ?? defaultTitle
 const description =
@@ -26,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings()
   const favicon = settings.brand?.favicon
   const faviconUrl =
-    favicon && typeof favicon === 'object' ? favicon.url ?? '/favicon.svg' : '/favicon.svg'
+    favicon && typeof favicon === 'object' ? (favicon.url ?? '/favicon.svg') : '/favicon.svg'
   return {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
     title,
@@ -55,7 +57,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     getBusinessSolutions(),
   ])
   const logo = siteSettings.brand?.logo
-  const logoUrl = logo && typeof logo === 'object' ? logo.url ?? undefined : undefined
+  const logoUrl = logo && typeof logo === 'object' ? (logo.url ?? undefined) : undefined
   const brandColors = {
     '--nexora-blue': siteSettings.brand?.primaryColor || '#175BB8',
     '--nexora-ink': siteSettings.brand?.secondaryColor || '#071022',
